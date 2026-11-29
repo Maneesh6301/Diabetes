@@ -43,12 +43,10 @@ def update_patient_details(Patient_id:int,Patient_details:Patient_details,db:Ses
     Patient.bmi=Patient_details.bmi
     Patient.HbA1c_level=Patient_details.HbA1c_level
     Patient.blood_glucose_level=Patient_details.blood_glucose_level
-    
 
-
-
-
-
+    db.commit()
+    db.refresh(Patient)
+    return Patient
 
 
 
