@@ -48,7 +48,19 @@ def update_patient_details(Patient_id:int,Patient_details:Patient_details,db:Ses
     db.refresh(Patient)
     return Patient
 
+@app.delete("/result/{Patient_id}",status_code=status.HTTP_200_OK)
+def delete(Patient_id:int,db:Session=Depends(get_db)):
+    patient=db.get(Patient,Patient_id)
 
+    if patient is None:
+        raise HTTPException(status_code=404,detail="Patient not found")
+    db.delete(patient)
+    db.commit()
+    return {
+        "message":"Patient id deleted succesfully",
+        "Patient_id":Patient_id
+
+    }
 
 
 
